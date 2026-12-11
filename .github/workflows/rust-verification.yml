@@ -11,7 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: rustup update stable && rustup default stable
       - run: rustup target add x86_64-unknown-none
       - run: sudo apt-get update && sudo apt-get install -y grub-pc-bin grub-common mtools xorriso qemu-system-x86 binutils make
@@ -45,7 +47,9 @@ jobs:
     env:
       RUSTFLAGS: -D warnings
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: rustup toolchain install 1.85.0 --profile minimal --target x86_64-unknown-none
       - run: cargo +1.85.0 check --workspace --exclude heimdall-kernel --all-targets
       - run: cargo +1.85.0 check -p heimdall-kernel --target x86_64-unknown-none --all-features
